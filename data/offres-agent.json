@@ -1,13 +1,52 @@
 {
   "schemaVersion": 1,
-  "collectedAt": null,
+  "collectedAt": "2026-11-29T03:09:43Z",
   "sourcesStatus": [
-    { "source": "Welcome to the Jungle", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "LinkedIn Emplois", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "France Travail", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "Hellowork", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "ProfilCulture", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "JobCulture", "count": 0, "remark": "en attente collecte modèle Cursor" }
+    {
+      "source": "Welcome to the Jungle",
+      "count": 0,
+      "remark": "Page recherche sans liste. Pages métier : plus récente DA Havas Life 2026-11-26T22:00:18Z, graphiste 2026-11-26T08:51:02Z, infographiste (alternance) 2026-11-27T22:00:55Z — hors fenêtre 8 h."
+    },
+    {
+      "source": "LinkedIn Emplois",
+      "count": 0,
+      "remark": "Filtre 8 h : aucun intitulé graphiste, DA, art director, graphic designer, infographiste ou maquettiste. Vus : alternance communication, stage communication, social media, et hors intitulé."
+    },
+    {
+      "source": "France Travail",
+      "count": 0,
+      "remark": "Pas d’heure précise. Plus récent : « publié hier », hors fenêtre 8 h (dont DA 360 Paris, déjà vue, Hellowork « il y a 1 jour »)."
+    },
+    {
+      "source": "Hellowork",
+      "count": 1,
+      "remark": "Fenêtre 8 h : alternances Studi CFA et stages exclus. 1 offre retenue, datePosted 2026-11-29T00:05:30Z."
+    },
+    {
+      "source": "ProfilCulture",
+      "count": 0,
+      "remark": "Pas de 28/11/26 ni 29/11/26. Plus récente lue le 27/11/26, hors fenêtre 8 h."
+    },
+    {
+      "source": "JobCulture",
+      "count": 1,
+      "remark": "Même offre Fontenay que Hellowork (code O094261028000374), publiée sur JobCulture le 28/10/2026. Recherche graphiste : code le plus récent O085261125 du 25/11/2026, hors fenêtre 8 h."
+    }
   ],
-  "offers": []
+  "offers": [
+    {
+      "company": "Mairie de Fontenay-sous-Bois",
+      "title": "Infographiste - Fontenay-Sous-Bois H/F",
+      "summary": "Fonctionnaire au studio graphique de la Ville : création et exécution des supports print, images animées et documents interactifs, du brief à l’impression, dans la charte graphique. Outils de PAO (InDesign, Illustrator, Photoshop) et de motion (After Effects, Premiere). Télétravail non mentionné.",
+      "location": "Fontenay-sous-Bois (94)",
+      "remote": "non précisé",
+      "languages": "non précisé",
+      "date": "2026-11-29",
+      "sources": ["Hellowork", "JobCulture"],
+      "urls": [
+        "https://www.hellowork.com/fr-fr/emplois/84920470.html",
+        "https://www.jobculture.fr/emploi/o094261028000374-infographiste-h-f-fontenay-sous-bois/"
+      ]
+    }
+  ]
 }
