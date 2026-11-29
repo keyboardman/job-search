@@ -31,6 +31,30 @@ describe("filters", () => {
     assert.equal(locationAllowed("Lyon", "complet"), true);
   });
 
+  it("accepte infographiste en Île-de-France", () => {
+    assert.equal(
+      passesFilters({
+        title: "Infographiste - Fontenay-Sous-Bois H/F",
+        summary: "Studio graphique, print et PAO",
+        location: "Fontenay-sous-Bois (94)",
+        remote: "non précisé",
+      }),
+      true,
+    );
+  });
+
+  it("accepte art director à Paris", () => {
+    assert.equal(
+      passesFilters({
+        title: "Art Director",
+        summary: "Direction artistique print et digital",
+        location: "Paris",
+        remote: "non précisé",
+      }),
+      true,
+    );
+  });
+
   it("rejette présentiel Lyon", () => {
     assert.equal(
       passesFilters({

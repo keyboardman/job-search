@@ -1,5 +1,17 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-22T12:27:29.597Z",
-  "offers": []
+  "updatedAt": "2026-11-29T03:13:42.197Z",
+  "offers": [
+    {
+      "id": "e08fe19c5676b633",
+      "company": "Mairie de Fontenay-sous-Bois",
+      "title": "Infographiste - Fontenay-Sous-Bois H/F",
+      "location": "Fontenay-sous-Bois (94)",
+      "date": "2026-11-29",
+      "urls": [
+        "https://www.hellowork.com/fr-fr/emplois/84920470.html",
+        "https://www.jobculture.fr/emploi/o094261028000374-infographiste-h-f-fontenay-sous-bois/"
+      ]
+    }
+  ]
 }
