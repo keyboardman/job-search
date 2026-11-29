@@ -1,13 +1,37 @@
 {
   "schemaVersion": 1,
-  "collectedAt": null,
+  "collectedAt": "2026-11-29T11:08:11Z",
   "sourcesStatus": [
-    { "source": "Welcome to the Jungle", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "LinkedIn Emplois", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "France Travail", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "Hellowork", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "ProfilCulture", "count": 0, "remark": "en attente collecte modèle Cursor" },
-    { "source": "JobCulture", "count": 0, "remark": "en attente collecte modèle Cursor" }
+    {
+      "source": "Welcome to the Jungle",
+      "count": 0,
+      "remark": "Pages métier graphiste, directeur artistique et infographiste lues. Dernières dates affichées : 26/11/2026 (graphiste et DA) et 27/11/2026 (infographiste, « avant-hier »). Rien depuis 2026-11-29T03:08Z. La recherche /jobs ne liste pas les offres (rendu JS)."
+    },
+    {
+      "source": "LinkedIn Emplois",
+      "count": 0,
+      "remark": "Filtre 8 h (f_TPR=r28800). Graphiste, graphic designer, infographiste et designer graphique : stages ou hors intitulé (Dior Assistant Graphic Design 4480516082, Paris, ~1 h ; Royal Canin, Givaudan, Hager, service civique). Directeur artistique : Visual Merchandiser Maison Margiela 4495606233, Paris, ~6 h, hors intitulé. Direction artistique : ce stage Dior et le même VM. Art director : 0 résultat. Maquettiste IDF : hors intitulé."
+    },
+    {
+      "source": "France Travail",
+      "count": 0,
+      "remark": "Graphiste : plus récent « publié il y a 2 jours ». Infographiste : « il y a 2 jours ». Directeur artistique : « publié hier » (Paris), hors fenêtre 8 h. Aucune offre en heures."
+    },
+    {
+      "source": "Hellowork",
+      "count": 0,
+      "remark": "Tri par date. Graphiste, infographiste et art director : plus récent « il y a 11 heures » (alternances Studi CFA et stages), hors fenêtre 8 h. Maquettiste : à partir de « il y a 3 jours ». Direction artistique hors alternance : Hôtel Le Florian « il y a 1 jour »."
+    },
+    {
+      "source": "ProfilCulture",
+      "count": 0,
+      "remark": "Recherches graphiste, directeur artistique, infographiste et liste générale. Date la plus récente : 27/11/26. Pas de 28/11/26 ni 29/11/26. Infographiste : un résultat du 29/10/26."
+    },
+    {
+      "source": "JobCulture",
+      "count": 0,
+      "remark": "Recherches graphiste, infographiste et directeur artistique. Aucun code 261128 ni 261129. Graphiste le plus récent : O085261125 (25/11/2026). Infographiste : O006261123 (23/11/2026). Directeur artistique : rien publié le 28 ou 29/11."
+    }
   ],
   "offers": []
 }
