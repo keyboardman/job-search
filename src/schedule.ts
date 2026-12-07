@@ -1,5 +1,5 @@
-/** Créneaux planifiés Europe/Paris (toutes les 8 h). */
-export const SCHEDULE_SLOTS = [4, 12, 20] as const;
+/** Créneau planifié Europe/Paris : une fois par jour à 13:00. */
+export const SCHEDULE_SLOTS = [13] as const;
 export type ScheduleSlot = (typeof SCHEDULE_SLOTS)[number];
 
 export function parisDateString(d = new Date()): string {
@@ -22,17 +22,7 @@ export function parisHour(d = new Date()): number {
   );
 }
 
-/** Créneau 04 / 12 / 20 le plus proche (fuseau Europe/Paris). */
-export function parisScheduleSlot(d = new Date()): ScheduleSlot {
-  const hour = parisHour(d);
-  let best: ScheduleSlot = SCHEDULE_SLOTS[0];
-  let bestDist = Infinity;
-  for (const slot of SCHEDULE_SLOTS) {
-    const dist = Math.min(Math.abs(hour - slot), 24 - Math.abs(hour - slot));
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = slot;
-    }
-  }
-  return best;
+/** Créneau unique 13:00 Europe/Paris. */
+export function parisScheduleSlot(_d = new Date()): ScheduleSlot {
+  return 13;
 }

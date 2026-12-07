@@ -111,7 +111,7 @@ describe("summary & excel", () => {
     const d = new Date("2026-11-22T03:00:00Z");
     const file = await writeWorkbook([], [], dir, d);
     assert.equal(path.basename(file), workbookFileName(d));
-    assert.equal(workbookFileName(d), `Veille graphiste-DA ${parisDateString(d)}-04.xlsx`);
+    assert.equal(workbookFileName(d), `Veille graphiste-DA ${parisDateString(d)}-13.xlsx`);
     assert.ok(fs.existsSync(file));
     assert.ok(fs.statSync(file).size > 1000);
   });

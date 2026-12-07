@@ -1,8 +1,12 @@
-import { loadAgentOffers, mergeSourceStatuses } from "./agent-offers.js";
+import { mergeSourceStatuses } from "./agent-offers.js";
+import { PATHS } from "./config.js";
+import path from "node:path";
 import { collectApecOffers } from "./apec/queries.js";
 import { dedupeOffers } from "./dedupe.js";
 import { passesFilters } from "./filters.js";
 import { collectJobs } from "./jsearch/queries.js";
+import { collectHttpSites, type FetchText } from "./sites/collect.js";
+import { loadLinkedInAlerts } from "./sites/linkedin.js";
 import { fromJSearchJob } from "./normalize.js";
 import {
   buildApecSourceStatuses,
@@ -70,23 +74,40 @@ export function recountSourcesForOffers(offers: JobOffer[], base: SourceStatus[]
   });
 }
 
+const LINKEDIN_ALERTS = path.join(path.dirname(PATHS.memory), "linkedin-alerts.json");
+
+async function httpAndLinkedIn(getText?: FetchText, linkedInPath = LINKEDIN_ALERTS): Promise<{
+  offers: JobOffer[];
+  sources: SourceStatus[];
+}> {
+  const sites = await collectHttpSites(getText);
+  const linkedin = loadLinkedInAlerts(linkedInPath);
+  const offers = filterAgentOffers([
+    ...sites.flatMap((s) => s.offers),
+    ...linkedin.offers,
+  ]);
+  const sources = recountSourcesForOffers(
+    offers,
+    mergeSourceStatuses([[...sites.map((s) => s.status), linkedin.status]]),
+  );
+  return { offers, sources };
+}
+
 export async function collectAndFilter(
-  options?: Parameters<typeof collectJobs>[0] & { skipRapidApi?: boolean },
+  options?: Parameters<typeof collectJobs>[0] & { skipRapidApi?: boolean; fetchText?: FetchText; linkedInPath?: string },
 ): Promise<{
   collect: CollectResult;
   apec: ApecCollectResult;
   offers: JobOffer[];
   sources: SourceStatus[];
 }> {
-  const { skipRapidApi, ...collectOptions } = options ?? {};
-  const agent = loadAgentOffers();
-  const agentOffers = filterAgentOffers(agent.offers);
+  const { skipRapidApi, fetchText: getText, linkedInPath, ...collectOptions } = options ?? {};
+  const local = await httpAndLinkedIn(getText, linkedInPath);
 
   if (skipRapidApi) {
     const skipped = buildSkippedRapidApiStatuses();
-    const offers = dedupeOffers(agentOffers);
-    const sources = recountSourcesForOffers(offers, mergeSourceStatuses([agent.sources, skipped]));
-    return { collect: EMPTY_COLLECT, apec: EMPTY_APEC, offers, sources };
+    const sources = recountSourcesForOffers(local.offers, mergeSourceStatuses([local.sources, skipped]));
+    return { collect: EMPTY_COLLECT, apec: EMPTY_APEC, offers: local.offers, sources };
   }
 
   const collect = await collectJobs(collectOptions);
@@ -96,20 +117,22 @@ export async function collectAndFilter(
   const apec = await collectApecOffers();
   const apecStatuses = buildApecSourceStatuses(apec);
 
-  const offers = dedupeOffers([...agentOffers, ...jsearchOffers, ...apec.offers]);
-  const mergedBase = mergeSourceStatuses([agent.sources, indeedStatuses, apecStatuses]);
-  const sources = recountSourcesForOffers(offers, mergedBase);
+  const offers = dedupeOffers([...local.offers, ...jsearchOffers, ...apec.offers]);
+  const sources = recountSourcesForOffers(offers, mergeSourceStatuses([local.sources, indeedStatuses, apecStatuses]));
 
   return { collect, apec, offers, sources };
 }
 
-/** Dry-run / tests : fixtures JSearch + offres-agent.json */
-export function mergeFixtureAndAgent(rawJobs: JSearchJob[]): { offers: JobOffer[]; sources: SourceStatus[] } {
+/** Dry-run / tests : fixtures JSearch + alertes LinkedIn, sans parcours modèle. */
+export function mergeFixtureAndAgent(
+  rawJobs: JSearchJob[],
+  linkedInPath = path.join(PATHS.fixturesDir, "linkedin-alerts.json"),
+): { offers: JobOffer[]; sources: SourceStatus[] } {
   const jsearchOffers = processRawJobs(rawJobs);
   const jStatuses = buildSourceStatuses(rawJobs, []);
-  const agent = loadAgentOffers();
-  const agentOffers = filterAgentOffers(agent.offers);
-  const offers = dedupeOffers([...agentOffers, ...jsearchOffers]);
-  const sources = recountSourcesForOffers(offers, mergeSourceStatuses([agent.sources, jStatuses]));
+  const linkedin = loadLinkedInAlerts(linkedInPath);
+  const linkedInOffers = filterAgentOffers(linkedin.offers);
+  const offers = dedupeOffers([...linkedInOffers, ...jsearchOffers]);
+  const sources = recountSourcesForOffers(offers, mergeSourceStatuses([jStatuses, [linkedin.status]]));
   return { offers, sources };
 }

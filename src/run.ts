@@ -5,7 +5,6 @@ import { activeRecipients, emailBody, emailSubject, pickHighlightOffers } from "
 import { loadMemory, markNewOffers, saveMemory } from "./memory.js";
 import { loadNotionConfig, syncOffersToNotion } from "./notion/index.js";
 import { collectAndFilter, mergeFixtureAndAgent, processRawJobs } from "./pipeline.js";
-import { loadPrompt } from "./prompt.js";
 import { buildSourceStatuses } from "./sources.js";
 import { buildSummary } from "./summary.js";
 import type { JSearchJob, JobOffer, SourceStatus } from "./types.js";
@@ -35,13 +34,7 @@ function demoOffers(): { offers: JobOffer[]; sources: SourceStatus[] } {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const prompt = loadPrompt();
-  console.log(`Prompt chargé (${prompt.length} caractères) depuis ${PATHS.prompt}`);
-  console.log(
-    args.skipRapidApi
-      ? "Répartition : modèle Cursor → 6 sites ; RapidAPI (Indeed / Apec) ignorée ce créneau."
-      : "Répartition : modèle Cursor → 6 sites (dont Hellowork) ; JSearch → Indeed ; APEC API by API.SH → Apec.",
-  );
+  console.log("Run quotidien 13:00 Europe/Paris, fenêtre 24 h. Collecte script (HTTP + alertes LinkedIn + RapidAPI).");
 
   const notionCfg = loadNotionConfig();
   const notionUrl = notionCfg?.databaseUrl ?? null;
@@ -61,7 +54,7 @@ async function main(): Promise<void> {
   let apecErrors: string[] = [];
 
   if (args.dryRun) {
-    console.log("Mode dry-run : fixtures JSearch + data/offres-agent.json.");
+    console.log("Mode dry-run : fixtures JSearch + fixture alertes LinkedIn.");
     const merged = mergeFixtureAndAgent(loadFixtureJobs());
     offers = merged.offers;
     sources = merged.sources;
@@ -74,7 +67,7 @@ async function main(): Promise<void> {
     collectErrors = collect.errors;
     apecErrors = apec.errors;
     if (args.skipRapidApi) {
-      console.log("RapidAPI ignorée (créneau hors 04:00) — fusion offres-agent uniquement.");
+      console.log("RapidAPI ignorée (--skip-rapidapi).");
     } else {
       if (collect.retriedQueries.length) {
         console.log(`Requêtes Indeed retentées : ${collect.retriedQueries.join(" | ")}`);
@@ -120,11 +113,9 @@ async function main(): Promise<void> {
   if (recipients.length === 0) {
     console.log("Aucun destinataire actif dans src/mail.ts — envoi ignoré.");
   } else {
-    console.log(`À : ${recipients.join(", ")}`);
-    console.log(`Objet : ${emailSubject()}`);
-    console.log("Pièce jointe : aucune (Notion + highlights)");
-    console.log("(Agent Cursor : envoyer via MCP Gmail send_message — voir docs/email-send.md)");
-    console.log("\n--- Corps ---\n");
+    console.log(`EMAIL_TO: ${recipients.join(", ")}`);
+    console.log(`EMAIL_SUBJECT: ${emailSubject()}`);
+    console.log("EMAIL_BODY:");
     console.log(emailBody(summary, syncUrl, highlights));
   }
 

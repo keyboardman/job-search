@@ -14,7 +14,7 @@ Liste dans `src/mail.ts` (`EMAIL_TO`). Commenter une adresse pour l’exclure.
 2. Si la liste est vide : ne pas envoyer.
 3. Appeler MCP Gmail `send_message` avec :
    - `to` : destinataires actifs
-   - `subject` : `Veille emploi graphiste-DA — AAAA-MM-JJ HHh` (date + créneau 04 / 12 / 20 Europe/Paris)
+   - `subject` : ligne `EMAIL_SUBJECT` (`Veille emploi graphiste-DA — AAAA-MM-JJ 13h`)
    - `body` : résumé + jusqu’à 5 offres prioritaires (nouveautés puis dates récentes) + lien Notion (pas de Markdown)
    - **pas** de `attachments`
 4. Confirmer l’envoi dans le résumé final (id / viewUrl si renvoyés).
