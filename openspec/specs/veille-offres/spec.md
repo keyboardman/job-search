@@ -29,15 +29,15 @@ Le système MUST retenir uniquement les offres de graphiste (print, digital, PAO
 - **THEN** l’offre est rejetée
 
 ### Requirement: Sources obligatoires
-À chaque run, le système MUST consulter : Welcome to the Jungle, Indeed, LinkedIn Emplois, France Travail, Hellowork, Apec, ProfilCulture, JobCulture. Le système MUST NOT inventer une offre, une date ou un détail. Si une info manque, le système MUST écrire « non précisé ».
+Au run quotidien de 13:00, le système MUST consulter : Welcome to the Jungle, Indeed, France Travail, Hellowork, Apec, ProfilCulture, JobCulture, et les alertes e-mail LinkedIn Emplois, sur les 24 dernières heures. LinkedIn MUST NOT être ouvert dans un navigateur ni par le modèle. Le système MUST NOT inventer une offre, une date ou un détail. Si une info manque, le système MUST écrire « non précisé ».
 
 #### Scenario: Source illisible
-- **WHEN** une source reste illisible après nouvel essai en fin de run
+- **WHEN** une source HTTP échoue ou expire
 - **THEN** la source est notée comme illisible et aucune offre n’est inventée pour la remplacer
 
 #### Scenario: Source lente
-- **WHEN** une source est trop lente
-- **THEN** le système passe aux autres sources et y revient à la fin du run
+- **WHEN** une source dépasse son délai
+- **THEN** le système la note illisible et poursuit les autres sources, sans revenir la parcourir avec un modèle
 
 ### Requirement: Règles de localisation
 Le télétravail complet MUST être accepté partout en France. Télétravail partiel, aucun ou non précisé MUST être limité à Île-de-France, Oise (60) ou Aisne (02).

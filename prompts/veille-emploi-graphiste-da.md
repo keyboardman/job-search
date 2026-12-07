@@ -1,6 +1,18 @@
 # Veille d'offres — une fois par jour à 13:00 Europe/Paris
 
-Tout le contenu produit est en français.
+Tout le contenu produit est en français. Fenêtre : 24 heures. Postes : graphiste et directeur·rice artistique uniquement.
+
+## Sources
+
+Le script les interroge. Ne pas ouvrir ces sites dans un navigateur.
+
+- Welcome to the Jungle
+- France Travail
+- Hellowork
+- ProfilCulture
+- JobCulture
+- Indeed et Apec (RapidAPI, dans `npm run veille`)
+- LinkedIn Emplois : alertes e-mail seulement (pas le site)
 
 ## À faire
 
@@ -12,7 +24,7 @@ Tout le contenu produit est en français.
 ```
 
 S’il n’y a aucune alerte, écrire `{ "messages": [] }`.
-3. Lancer `npm run veille`.
+3. Lancer `npm run veille` (les cinq sites, Indeed, Apec, et le fichier LinkedIn).
 4. Envoyer l’email Gmail avec exactement les lignes `EMAIL_TO`, `EMAIL_SUBJECT` et `EMAIL_BODY` imprimées par le script. Ne pas reformuler. Pas de pièce jointe.
 
-Ne pas ouvrir les sites d’offres. Ne pas rédiger les annonces.
+Ne pas rédiger les annonces.
