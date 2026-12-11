@@ -3,12 +3,37 @@ import { offerId } from "../normalize.js";
 import type { JobOffer, SourceStatus } from "../types.js";
 
 const WINDOW_MS = 24 * 60 * 60 * 1000;
-const ALERT_HINT = /graphiste|directeur(?:rice)?\s+artistique|directrice\s+artistique|direction\s+artistique/i;
+const ALERT_HINT =
+  /graphiste|directeur(?:[\/·]?rice)?\s+artistique|directrice\s+artistique|direction\s+artistique|art[\s-]?director/i;
+const SKIP_LINE =
+  /^(voir l|postulez|cette entreprise|bonjour|votre alerte|démarquez|cet e-mail|vous recevez|gérez vos|se désabonner|©)/i;
 
 export interface LinkedInMessage {
   date?: string;
   subject?: string;
   body?: string;
+}
+
+/** Titre / société / lieu = les 3 lignes utiles juste avant le lien d’offre. */
+function extractCard(block: string): { title: string; company: string; location: string } | null {
+  const lines = block
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const linkIdx = lines.findIndex((l) => /linkedin\.com\/(?:comm\/)?jobs\/view\/\d+/.test(l));
+  if (linkIdx < 0) return null;
+  const meta: string[] = [];
+  for (let i = linkIdx - 1; i >= 0 && meta.length < 3; i--) {
+    const line = lines[i];
+    if (line.startsWith("http") || SKIP_LINE.test(line) || line.length > 120) continue;
+    meta.unshift(line);
+  }
+  if (meta.length === 0) return null;
+  return {
+    title: meta[0] || "non précisé",
+    company: meta[1] || "non précisé",
+    location: meta[2] || "non précisé",
+  };
 }
 
 export function parseLinkedInAlerts(messages: LinkedInMessage[], now = new Date()): {
@@ -28,21 +53,15 @@ export function parseLinkedInAlerts(messages: LinkedInMessage[], now = new Date(
       if (!link) continue;
       const id = link[1];
       if (seen.has(id)) continue;
+      const card = extractCard(block);
+      if (!card || !ALERT_HINT.test(card.title)) continue;
       seen.add(id);
-      const lines = block
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l && !l.startsWith("http") && !/^voir l/i.test(l) && !/^postulez/i.test(l) && !/^votre alerte/i.test(l));
-      const title = lines.at(-3) || lines[0] || "non précisé";
-      const company = lines.at(-2) || "non précisé";
-      const location = lines.at(-1) || "non précisé";
-      if (!ALERT_HINT.test(title)) continue;
       offers.push({
-        id: offerId(company, title, location),
-        company,
-        title,
+        id: offerId(card.company, card.title, card.location),
+        company: card.company,
+        title: card.title,
         summary: "non précisé",
-        location,
+        location: card.location,
         remote: /t[ée]l[ée]travail|remote|à distance/i.test(block) ? "complet" : "non précisé",
         languages: "non précisé",
         date: new Date(stamp).toISOString().slice(0, 10),

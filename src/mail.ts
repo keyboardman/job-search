@@ -6,7 +6,7 @@ import type { JobOffer } from "./types.js";
  * Commenter une adresse pour l’exclure.
  */
 export const EMAIL_TO = [
-  "stella.moisan@gmail.com",
+  // "stella.moisan@gmail.com",
   "luc.moisan@gmail.com",
 ] as const;
 

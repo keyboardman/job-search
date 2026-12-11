@@ -17,6 +17,36 @@ test("alerte graphiste : lien retenu, développeur ignoré", () => {
   assert.equal(result.offers[0].urls[0], "https://www.linkedin.com/jobs/view/111");
 });
 
+test("format digest 2026 : CTA et intro n’écrasent pas le titre", () => {
+  const digest = `Bonjour Luc,
+Mazarine Group recrute au poste de Directeur/Directrice Artistique Junior. Cette suggestion correspond à votre alerte pour “directeur·rice artistique”.
+Directeur/Directrice Artistique Junior
+Mazarine Group
+Ville de Paris
+
+Cette entreprise recrute activement
+Postulez avec un CV et un profil
+Voir l’offre d’emploi : https://www.linkedin.com/comm/jobs/view/4500856940/?trk=1
+
+---------------------------------------------------------
+`;
+  const result = parseLinkedInAlerts(
+    [
+      {
+        date: "2026-12-07T10:00:00Z",
+        subject: "Mazarine Group recrute : Directeur/Directrice Artistique Junior",
+        body: digest,
+      },
+    ],
+    NOW,
+  );
+  assert.equal(result.offers.length, 1);
+  assert.equal(result.offers[0].title, "Directeur/Directrice Artistique Junior");
+  assert.equal(result.offers[0].company, "Mazarine Group");
+  assert.equal(result.offers[0].location, "Ville de Paris");
+  assert.equal(result.offers[0].urls[0], "https://www.linkedin.com/jobs/view/4500856940");
+});
+
 test("message hors fenêtre écarté", () => {
   const result = parseLinkedInAlerts(
     [{ date: "2026-12-01T10:00:00Z", subject: "Alerte graphiste", body }],
