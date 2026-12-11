@@ -5,6 +5,10 @@ dist/
 *.log
 output/
 data/drive-xlsx/
+data/linkedin-alerts.json
+data/linkedin-alerts-*.json
+data/catchup-email.json
+scripts/catchup-*.ts
 .DS_Store
 coverage/
 *.xlsx
